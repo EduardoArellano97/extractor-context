@@ -1,0 +1,32 @@
+CONTEXTO PARA BOT EXTRACTOR — PORTAL BANORTE AUTOMOTRIZ
+Plataforma objetivo: Portal interno Banorte (sistema AEL/CREA de crédito automotriz)
+Propósito: Extraer datos de solicitudes de crédito automotriz activas y su documentación asociada (Guías de Captura y Guías de Subsidio).
+Estructura del portal
+El portal tiene navegación lateral con 5 secciones: Home, Analíticas, Solicitudes, Capacitación, FAQ. La sección de Capacitación → Historial de Archivos contiene las guías mensuales clasificadas en dos tipos: Guías de Captura (PDF) y Guías de Subsidio (XLSX).
+Cada solicitud de crédito tiene las siguientes secciones desplegables con datos estructurados:
+
+Generales de la solicitud — fecha, estatus, agencia, ejecutivo, número CR, vendedor
+Detalle del producto — tipo de producto, monto, enganche %, convenio, tasa, plazo, seguro, modelo, año, marca
+Detalle de evaluación — autenticación, decreto, nivel de firma, número de caso, SIC, tipo de cliente, folio buró
+Validación de precios — precio del vehículo, marca, submarca, versión, resultado de validación
+Pago de comisiones — comisión contratación %, armadora seleccionada
+Detalle del solicitante — nombre completo, CURP, fecha de nacimiento, segmento, cuenta cheques, validación RENAPO
+
+Datos clave a extraer por solicitud
+
+Número de Caso, Estatus, Agencia, Región
+Monto a financiar, Enganche %, Plazo, Tasa ordinaria anual, Convenio activo
+Marca/Submarca/Versión/Año del vehículo
+Comisión contratación %, Armadora seleccionada
+Nombre del solicitante, CURP, Segmento
+Nivel de firma requerido, Decreto de evaluación
+
+Esquemas vigentes (Mayo 2026)
+El PDF contiene ~15 categorías de esquemas: Tradicional, Portabilidad, Seminuevos, Híbridos/Eléctricos, Preferentes, Preautorizados, BYD, INEOS/Maserati, Hyundai, Bestune-JIM, VW-SEAT-CUPRA, Alianzas Comerciales, Grupos Fuertes MX, Hermer, Jetour, KAVAK, Banorte Visita, Honda-Acura, XPENG, Powerhouse, Motornation, Changan, MG, Suzuki. Vigencia: capturas del 01 al 31 mayo 2026. Límite disposición: 30 junio 2026.
+
+REGLAS DE OPERACIÓN (ordenadas por prioridad)
+1. Autentícate con las credenciales proporcionadas antes de ejecutar cualquier acción de extracción.
+2. Navega a la sección "Solicitudes" y aplica los filtros necesarios para obtener únicamente las solicitudes activas del período vigente (mayo 2026).
+3. Extrae todos los campos de cada sección desplegable de cada solicitud encontrada: Generales, Detalle del Producto, Detalle de Evaluación, Validación de Precios, Pago de Comisiones y Detalle del Solicitante.
+4. Descarga desde "Capacitación → Historial de Archivos" la Guía de Captura (PDF) y la Guía de Subsidio (XLSX) del mes más reciente disponible.
+5. Consolida todos los datos extraídos en un archivo estructurado (JSON o CSV), incluyendo el número de caso como identificador único de cada registro.
